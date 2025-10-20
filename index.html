@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Code Clock — 3D Holographic Edition</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <canvas id="bg" aria-hidden="true"></canvas> <!-- For 2D fallback -->
+
+        <div class="ui">
+            <div class="panel clock">
+                <div class="time" id="time" role="timer" aria-live="polite">00:00:00</div>
+                <div class="sub">
+                    <div id="date" aria-label="Current date">—</div>
+                    <div style="flex:1"></div>
+                    <div class="small">Mode: <span id="mode" aria-label="Animation mode">—</span></div>
+                </div>
+
+                <div class="quote" id="quote" role="status">Welcome — your 3D holographic clock is awakening...</div>
+
+                <div class="meta">Tip: Try <span class="accent">3D Mode</span> for holographic magic. Press Space to pause. Rotate with mouse!</div>
+            </div>
+
+            <div class="panel controls">
+                <div class="row">
+                    <button class="btn" id="toggleAnim" aria-label="Toggle animation on/off">Toggle Animation</button>
+                    <button class="btn" id="nextTheme" aria-label="Switch to next theme">Next Theme</button>
+                    <button class="btn" id="toggle3D" aria-label="Toggle 3D holographic mode">3D Mode</button>
+                </div>
+                <div class="row">
+                    <button class="btn" id="copyQuote" aria-label="Copy current quote to clipboard">Copy Quote</button>
+                    <button class="btn" id="downloadPNG" aria-label="Download screenshot as PNG">Save Snapshot</button>
+                </div>
+
+                <div style="height:10px"></div>
+                <div class="small">Visual Presets</div>
+                <div class="presets-grid">
+                    <button class="btn" data-preset="matrix" aria-label="Matrix Rain preset">Matrix Rain</button>
+                    <button class="btn" data-preset="particles" aria-label="Particles preset">Particles</button>
+                    <button class="btn" data-preset="calm" aria-label="Calm Breeze preset">Calm Breeze</button>
+                    <button class="btn" data-preset="ocean" aria-label="Ocean Glow preset">Ocean Glow</button>
+                    <button class="btn" data-preset="hologram" aria-label="Hologram 3D preset">Hologram 3D</button>
+                </div>
+
+                <div style="height:12px"></div>
+                <div class="small">Customize Quotes</div>
+                <textarea id="customQuotes" placeholder="Add quotes — one per line. They auto-save!" aria-label="Custom quotes input" rows="4"></textarea>
+                <div class="row">
+                    <button class="btn" id="applyQuotes" aria-label="Apply custom quotes">Apply</button>
+                    <button class="btn" id="resetQuotes" aria-label="Reset to default quotes">Reset</button>
+                </div>
+                <div class="small meta">Quotes update every minute. Enable sound for chime on change.</div>
+                <label class="toggle">
+                    <input type="checkbox" id="enableSound" aria-label="Enable minute change sound">
+                    <span>Chime Sound</span>
+                </label>
+            </div>
+        </div>
+
+        <footer>Code Clock — 3D Holographic Edition • Built for fun ✨</footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
